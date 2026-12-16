@@ -1,0 +1,11 @@
+snapshots:
+ - name: dim_employees
+   relation: ref('eph_employees')
+   config:
+     unique_key: employee_id
+     strategy: timestamp
+     updated_at: employee_updated_timestamp
+     target_schema: gold
+     persist_docs:
+       relation: true
+       columns: true

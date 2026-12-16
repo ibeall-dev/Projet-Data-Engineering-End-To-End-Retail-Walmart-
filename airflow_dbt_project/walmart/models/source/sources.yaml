@@ -1,0 +1,16 @@
+sources:
+  - name: walmart_databricks
+    database: walmart
+    schema: bronze
+    config:
+      enabled: true
+    tables:
+      - name: orders  # enabled
+      - name: customers  # not enabled
+      - name: products  # not enabled 
+      - name: suppliers  # not enabled 
+      - name: order_items  # not enabled 
+      - name: stores  # not enabled
+      - name: employees  # not enabled  
+        config:
+          enabled: true

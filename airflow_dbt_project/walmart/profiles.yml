@@ -1,0 +1,11 @@
+walmart:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      host: dbc-20ac565c-aae0.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/afc0b2fa49d7d528
+      catalog: walmart
+      schema: silver_t
+      token: dapi***
+      threads: 4

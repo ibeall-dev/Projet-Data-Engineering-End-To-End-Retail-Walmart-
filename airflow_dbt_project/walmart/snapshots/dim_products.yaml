@@ -1,0 +1,11 @@
+snapshots:
+ - name: dim_products
+   relation: ref('eph_products')
+   config:
+     unique_key: product_id
+     strategy: timestamp
+     updated_at: product_updated_timestamp
+     target_schema: gold
+     persist_docs:
+       relation: true
+       columns: true

@@ -1,0 +1,23 @@
+models:
+  - name: silver_t
+    description: "This schema contains the silver tables for Walmart's data warehouse."
+    columns:
+     - name: product_id
+       description: "The unique identifier for the product."
+       data_tests:
+         - not_null
+         - unique:
+            config:
+              where: "price > 0"
+
+     - name: order_id
+       description: "The unique identifier for the order."
+       data_tests:
+         - not_null
+         - unique
+
+     - name: employee_id
+       description: "The unique identifier for the employee."
+       data_tests:
+         - not_null
+         - unique

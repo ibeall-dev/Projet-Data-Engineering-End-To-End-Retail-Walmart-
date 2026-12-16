@@ -1,0 +1,11 @@
+snapshots:
+ - name: dim_orders
+   relation: ref('eph_orders')
+   config:
+     unique_key: order_id
+     strategy: timestamp
+     updated_at: order_updated_timestamp
+     target_schema: gold
+     persist_docs:
+       relation: true
+       columns: true

@@ -1,0 +1,11 @@
+snapshots:
+ - name: dim_customers
+   relation: ref('eph_customers')
+   config:
+     unique_key: customer_id
+     strategy: timestamp
+     updated_at: customer_updated_timestamp
+     target_schema: gold
+     persist_docs:
+       relation: true
+       columns: true
