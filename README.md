@@ -33,7 +33,10 @@ Projet personnel de data engineering de bout en bout autour d'un jeu de données
 5. **Gold :** sous-modèles intermédiaires de type `ephemeral`, puis table de faits `fact_orders` pour l'analyse des commandes.
 6. **Airflow :** exécution automatique des traitements et des tests, dans l'ordre des dépendances.
 
-[Ajouter un schéma d'architecture]
+
+<img width="1256" height="598" alt="AdobeExpressPhotos_686b4ae790634cadba7c9f30ffd44603_CopyEdited" src="https://github.com/user-attachments/assets/6be6b0bb-6e72-40b9-bbcb-fa44d491176d" />
+
+
 
 ## Consolidation pilotée par configuration
 
@@ -51,7 +54,7 @@ Pour intégrer une nouvelle table, j'ajoute une entrée à la configuration sans
 | Gold, faits | `models/gold/fact/` | Table de faits des commandes | 1 |
 | Total | | Modèles SQL dbt | 13 |
 
-Les modèles `ephemeral` sont injectés comme sous-requêtes et ne créent pas de table physique. Le nombre de tables ou de vues effectivement créées dépend donc des matérialisations configurées : [indiquer le nombre réel de tables et de vues créées dans Databricks].
+Les modèles `ephemeral` sont injectés comme sous-requêtes et ne créent pas de table physique. Le nombre de tables ou de vues effectivement créées dépend donc des matérialisations configurées : 8 tables, 8 vues (en excluant les 6 tables du modèle bronze) et 5 tables éphémères.
 
 Détail des modèles :
 
@@ -62,7 +65,7 @@ Détail des modèles :
 Autres composants :
 
 - 5 snapshots dbt (clients, employés, commandes, produits, magasins) pour historiser les évolutions.
-- Test SQL personnalisé `tests/test_obt.sql`, plus les tests déclarés dans les fichiers YAML : [nombre de tests].
+- Test SQL personnalisé `tests/test_obt.sql`, plus les tests déclarés dans les fichiers YAML : 2.
 - Sources déclarées dans `models/source/sources.yaml`.
 - Macro `generate_schema_name.sql` pour piloter les schémas cibles.
 - Documentation et lineage générés avec dbt docs.
@@ -71,7 +74,6 @@ Autres composants :
 
 Les DAGs Airflow (`dags/orchestrate.py` et `dags/test.py`) lancent automatiquement les traitements dbt et leurs tests, avec la gestion des dépendances entre tâches. L'environnement tourne sous Docker Compose, ce qui le rend reproductible d'une machine à l'autre.
 
-[Décrire en deux lignes les tâches du DAG et leur enchaînement]
 
 ## Structure du dépôt
 
